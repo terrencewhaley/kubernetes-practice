@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: multi
+  name: multi
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: multi
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: multi
+    spec:
+      tolerations:
+        - key: "storage"
+          operator: "Exists"
+        - key: "env"
+          operator: "Equal"
+          value: "prod"
+      containers:
+        - image: nginx:1.25
+          name: nginx
+          resources: {}
+status: {}

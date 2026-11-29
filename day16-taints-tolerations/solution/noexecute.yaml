@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: evictee
+spec:
+  nodeName: cka-worker2
+  containers:
+  - name: nginx
+    image: nginx:1.25
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: survivor
+spec:
+  nodeName: cka-worker2
+  tolerations:
+  - key: maint
+    operator: Equal
+    value: "true"
+    effect: NoExecute
+    tolerationSeconds: 3600
+  containers:
+  - name: nginx
+    image: nginx:1.25

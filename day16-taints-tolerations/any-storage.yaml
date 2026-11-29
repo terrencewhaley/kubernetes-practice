@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: any-storage
+  name: any-storage
+spec:
+  tolerations:
+    - key: "storage"
+      operator: "Exists"
+  containers:
+    - image: nginx:1.25
+      name: any-storage
+      resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

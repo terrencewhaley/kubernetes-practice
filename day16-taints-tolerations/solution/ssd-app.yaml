@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssd-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ssd-app
+  template:
+    metadata:
+      labels:
+        app: ssd-app
+    spec:
+      tolerations:
+      - key: storage
+        operator: Equal
+        value: ssd
+        effect: NoSchedule
+      containers:
+      - name: nginx
+        image: nginx:1.25
