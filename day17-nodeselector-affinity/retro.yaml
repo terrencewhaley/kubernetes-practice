@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: retro
+  name: retro
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: retro
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: retro
+    spec:
+      nodeSelector:
+        tier: web
+      containers:
+        - image: nginx:1.25
+          name: nginx
+          resources: {}
+status: {}

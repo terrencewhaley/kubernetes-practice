@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: na-or
+  name: na-or
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: na-or
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: na-or
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: storage
+                    operator: In
+                    values:
+                      - ssd
+                      - hdd
+      containers:
+        - image: nginx:1.25
+          name: nginx
+          resources: {}
+status: {}

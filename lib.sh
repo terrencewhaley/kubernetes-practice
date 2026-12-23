@@ -16,6 +16,25 @@ if [[ -n "$NS_NOW" && "$NS_NOW" != "default" && -z "$ALLOW_NS" ]]; then
   exit 2
 fi
 
+# Preflight (warn only): leftover node taints/labels from earlier days make pods sit Pending for confusing reasons.
+# Days 15-17 set ALLOW_NODE_STATE=1 because they create node taints/labels on purpose.
+if [[ -z "$ALLOW_NODE_STATE" ]]; then
+  STALE_TAINTS="$(kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.name}{" "}{range .spec.taints[*]}{.key}={.value}:{.effect}{" "}{end}{"\n"}{end}' 2>/dev/null | grep -v 'control-plane' | awk 'NF>1')"
+  STALE_LABELS="$(kubectl get nodes -o json 2>/dev/null | python3 -c '
+import json,sys
+for n in json.load(sys.stdin)["items"]:
+    extra=[k+"="+v for k,v in n["metadata"]["labels"].items() if "kubernetes.io" not in k]
+    if extra: print(n["metadata"]["name"], *extra)
+' 2>/dev/null)"
+  if [[ -n "$STALE_TAINTS" || -n "$STALE_LABELS" ]]; then
+    echo "⚠ Leftover node state from an earlier day (may leave pods Pending):"
+    [[ -n "$STALE_TAINTS" ]] && echo "  taints:" && sed 's/^/    /' <<<"$STALE_TAINTS"
+    [[ -n "$STALE_LABELS" ]] && echo "  labels:" && sed 's/^/    /' <<<"$STALE_LABELS"
+    echo "  Remove with: kubectl taint nodes <node> <key>=<value>:<effect>-   /   kubectl label node <node> <key>-"
+    echo
+  fi
+fi
+
 PASS=0
 FAIL=0
 

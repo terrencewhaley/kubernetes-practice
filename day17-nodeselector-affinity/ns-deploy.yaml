@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ns-deploy
+  name: ns-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ns-deploy
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: ns-deploy
+    spec:
+      containers:
+        - image: nginx:1.25
+          name: nginx
+          resources: {}
+      nodeSelector:
+        storage: ssd
+status: {}

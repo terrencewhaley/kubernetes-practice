@@ -24,5 +24,6 @@ kubectl config use-context kind-cka
 | day14-namespaces | Namespaces, cross-namespace DNS, default namespace in context |
 | day15-scheduling | nodeName, nodeSelector, node labels, taints and tolerations |
 | day16-taints-tolerations | Taints, tolerations, NoSchedule/NoExecute, Equal vs Exists |
+| day17-nodeselector-affinity | nodeSelector, node labels, nodeAffinity required/preferred, In/NotIn, weights |
 
 Reset a day: `kubectl delete -f solution/<file>` (or delete the objects by name).

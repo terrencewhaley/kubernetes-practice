@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: ns-both
+  name: ns-both
+spec:
+  containers:
+    - image: nginx:1.25
+      name: ns-both
+      resources: {}
+  nodeSelector:
+    storage: hdd
+    env: prod
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

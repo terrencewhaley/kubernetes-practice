@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: na-anti
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: na-anti
+  template:
+    metadata:
+      labels:
+        app: na-anti
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: env
+                operator: NotIn
+                values: [prod]
+      containers:
+      - name: nginx
+        image: nginx:1.25

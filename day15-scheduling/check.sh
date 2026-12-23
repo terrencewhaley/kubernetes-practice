@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")" && source ../lib.sh
+cd "$(dirname "$0")"
+export ALLOW_NODE_STATE=1   # this day creates node taints/labels on purpose
+source ../lib.sh
 echo "Day 15 – scheduling"
 
 W1=cka-worker; W2=cka-worker2

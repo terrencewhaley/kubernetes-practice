@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: na-pref
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: na-pref
+  template:
+    metadata:
+      labels:
+        app: na-pref
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: storage
+                operator: In
+                values: [ssd, hdd]
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 10
+            preference:
+              matchExpressions:
+              - key: storage
+                operator: In
+                values: [ssd]
+          - weight: 5
+            preference:
+              matchExpressions:
+              - key: storage
+                operator: In
+                values: [hdd]
+      containers:
+      - name: nginx
+        image: nginx:1.25
