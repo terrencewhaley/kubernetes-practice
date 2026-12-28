@@ -25,5 +25,6 @@ kubectl config use-context kind-cka
 | day15-scheduling | nodeName, nodeSelector, node labels, taints and tolerations |
 | day16-taints-tolerations | Taints, tolerations, NoSchedule/NoExecute, Equal vs Exists |
 | day17-nodeselector-affinity | nodeSelector, node labels, nodeAffinity required/preferred, In/NotIn, weights |
+| day18-taints-vs-affinity | Tolerations only vs affinity only vs both; why taints and affinity are paired |
 
 Reset a day: `kubectl delete -f solution/<file>` (or delete the objects by name).

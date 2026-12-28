@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: tol-only
+  name: tol-only
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: tol-only
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: tol-only
+    spec:
+      tolerations:
+        - effect: NoSchedule
+          key: storage
+          operator: Equal
+          value: ssd
+      containers:
+        - image: nginx:1.25
+          name: nginx
+          resources: {}
+status: {}

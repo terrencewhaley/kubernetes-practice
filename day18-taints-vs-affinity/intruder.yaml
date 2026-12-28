@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: intruder
+  name: intruder
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: intruder
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: intruder
+    spec:
+      containers:
+      - image: nginx:1.25
+        name: nginx
+        resources: {}
+status: {}
