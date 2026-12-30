@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: cpu-demo
+  name: cpu-demo
+spec:
+  containers:
+    - image: vish/stress
+      name: cpu-demo
+      resources:
+        limits:
+          cpu: 900m
+        requests:
+          cpu: 400m
+      args: ["-cpus", "1"]
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

@@ -26,5 +26,6 @@ kubectl config use-context kind-cka
 | day16-taints-tolerations | Taints, tolerations, NoSchedule/NoExecute, Equal vs Exists |
 | day17-nodeselector-affinity | nodeSelector, node labels, nodeAffinity required/preferred, In/NotIn, weights |
 | day18-taints-vs-affinity | Tolerations only vs affinity only vs both; why taints and affinity are paired |
+| day19-requests-limits | Requests, limits, OOMKilled, CPU throttling, Metrics Server, LimitRange, Python stress app |
 
 Reset a day: `kubectl delete -f solution/<file>` (or delete the objects by name).

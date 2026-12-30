@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: limits-lab
+  labels:
+    run: too-small
+  name: too-small
+spec:
+  containers:
+    - image: nginx:1.25
+      name: too-small
+      resources:
+        requests:
+          cpu: "100m"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: defaulted
+  name: defaulted
+  namespace: limits-lab
+spec:
+  containers:
+    - image: nginx:1.25
+      name: defaulted
+      resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

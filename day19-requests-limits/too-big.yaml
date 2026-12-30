@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: too-big
+  name: too-big
+spec:
+  containers:
+    - image: nginx:1.25
+      name: too-big
+      resources:
+        requests:
+          cpu: "20"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
