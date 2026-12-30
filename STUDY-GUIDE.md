@@ -97,12 +97,57 @@ Add to it as new days are covered. Items marked *(course)* come from the lecture
 - Cross-namespace service access uses `SERVICE.NAMESPACE` (e.g. `backend-svc.app1-ns:9090`).
 - Change the default for your context: `kubectl config set-context --current --namespace=NAME`. Remember to check which namespace you're in before answering an exam task.
 
-## 8. Security and ML angles (add as the course reaches them)
+## 8. Manual scheduling and nodeSelector (Day 15)
+
+- **The scheduler only places Pods that have no `nodeName`.** Setting `spec.nodeName` skips it, so `NoSchedule` taints and resource checks by the scheduler don't apply.
+- `nodeSelector` = the Pod may only run on nodes with **all** the listed labels (AND only, no OR). No matching node means `Pending`.
+- Label: `kubectl label node NODE key=value`; remove: `kubectl label node NODE key-`; view: `kubectl get nodes --show-labels`.
+
+## 9. Taints and tolerations (Day 16)
+
+- A **taint** on a node keeps Pods out; a **toleration** on a Pod lets it in. **A toleration does not pull the Pod to that node.**
+- Add: `kubectl taint nodes NODE key=value:Effect`; remove: the same with a trailing `-`; view: `kubectl describe nodes | grep -i taints`.
+
+  | effect | new Pods | running Pods |
+  |---|---|---|
+  | `NoSchedule` | blocked | stay |
+  | `PreferNoSchedule` | avoided if possible | stay |
+  | `NoExecute` | blocked | evicted unless tolerated |
+
+- `operator: Equal` matches key and value; `Exists` matches the key with any value. A Pod must tolerate **every** blocking taint on a node.
+- `tolerationSeconds` (with `NoExecute`) = how long the Pod may stay after the taint appears.
+- The control-plane node is tainted by default, which is why ordinary Pods don't land there.
+
+## 10. Node affinity (Day 17)
+
+- `requiredDuringSchedulingIgnoredDuringExecution` = must match. `preferred...` = a weighted wish; the Pod still schedules if nothing matches.
+- **"IgnoredDuringExecution":** removing a label doesn't evict running Pods; only new ones are affected.
+- Several `matchExpressions` in one term are **AND**. Several `nodeSelectorTerms` are **OR**. `In` with several values also gives OR.
+- `NotIn` and `DoesNotExist` also match nodes that lack the label.
+- `kubectl explain pod.spec.affinity.nodeAffinity` for the field names.
+
+## 11. Taints vs affinity (Day 18)
+
+- **My mental model: taints are defense, affinity is offense.**
+  - **Taint = defense** (on the node): "keep out".
+  - **Toleration = the key** (on the Pod): gets past that defense, but doesn't point the Pod at that node.
+  - **Affinity = offense** (on the Pod): sends the Pod to nodes with matching labels, but doesn't get it past a taint.
+- To dedicate a node to a workload, use **both**: the taint and label on the node, the toleration and required affinity on the Pod.
+- Toleration only: the Pod may still land elsewhere. Affinity only: the taint still blocks it (`Pending`).
+
+## 12. Requests, limits and LimitRange (Day 19)
+
+- **The scheduler uses requests; the kernel enforces limits.** Actual usage doesn't affect where a Pod is scheduled.
+- **Over the CPU limit, you're throttled; over the memory limit, you're OOMKilled** (exit code 137). The node itself does not need to be out of memory.
+- **Check which namespace you're in** before applying anything. A file with no `namespace` goes to the context's current namespace, and a LimitRange only applies in its own namespace.
+  `kubectl config view --minify -o jsonpath='{..namespace}'` (empty output means `default`)
+
+## 13. Security and ML angles (add as the course reaches them)
 
 - Security: RBAC, ServiceAccounts, NetworkPolicy, Secrets, `securityContext` (non-root, read-only filesystem, dropped capabilities). CKA is the prerequisite for CKS.
 - MLOps: resource requests/limits, Jobs/CronJobs, taints/tolerations and node affinity (GPU nodes), PersistentVolumes for data and checkpoints.
 
-## 9. Gotchas I have hit
+## 14. Gotchas I have hit
 
 - kubectl context drifted to the wrong cluster between sessions.
 - A spec mismatch (`env: production` vs the required `prod`) fails a checker even though the YAML is valid.
